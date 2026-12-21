@@ -1,3 +1,4 @@
+-e git+https://github.com/jandals123/ms-probe.git@49b198f75735313ae947e84f19c172bf15ac8b59#egg=msprobe
 -e git+https://github.com/StakeEngine/math-sdk.git@0842bb244cb8c15e63af541054710a8082901e2f#egg=stakeengine
 boto3==1.35.97
 botocore==1.35.97
