@@ -205,6 +205,7 @@ def run_multi_process_sims(
             criteria_counter[c] += 1
             simulation_seeds.append(offset_val)
 
+    gamestate.get_betmode(betmode).set_force_keys()
     for repeat in range(num_repeats):
         print("Batch", repeat + 1, "of", num_repeats)
         processes = []
@@ -267,5 +268,5 @@ def run_multi_process_sims(
                 process.join()
             print("Finished joining threads.")
             gamestate.combine(all_betmode_configs, betmode)
-            gamestate.get_betmode(betmode).lock_force_keys()
             manager.shutdown()
+    gamestate.get_betmode(betmode).lock_force_keys()
