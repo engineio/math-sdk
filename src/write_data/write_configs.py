@@ -256,7 +256,7 @@ def make_fe_config(gamestate, json_padding=True, assign_properties=True, **kwarg
         json_info["betModes"][m_name] = bm_info[m_name]
 
     # Optionally include any custom information
-    for key, val in kwargs:
+    for key, val in kwargs.items():
         json_info[key] = val
 
     if hasattr(gamestate.config, "pay_lines") or hasattr(gamestate.config, "paylines"):
